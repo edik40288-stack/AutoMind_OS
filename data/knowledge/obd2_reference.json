@@ -1,0 +1,106 @@
+{
+  "modes": {
+    "01": "Current powertrain data",
+    "02": "Freeze-frame data",
+    "03": "Stored emissions-related DTCs",
+    "04": "Clear emissions-related diagnostic information (disabled in AutoMind)",
+    "05": "Oxygen sensor monitoring (legacy/non-CAN)",
+    "06": "On-board monitoring test results",
+    "07": "Pending emissions-related DTCs",
+    "08": "Control operation of on-board systems (disabled in AutoMind)",
+    "09": "Vehicle information",
+    "0A": "Permanent emissions-related DTCs"
+  },
+  "pid_formulas": {
+    "0104": {
+      "name": "Calculated engine load",
+      "bytes": 1,
+      "formula": "A*100/255",
+      "unit": "%"
+    },
+    "0105": {
+      "name": "Engine coolant temperature",
+      "bytes": 1,
+      "formula": "A-40",
+      "unit": "°C"
+    },
+    "010B": {
+      "name": "Intake manifold absolute pressure",
+      "bytes": 1,
+      "formula": "A",
+      "unit": "kPa"
+    },
+    "010C": {
+      "name": "Engine RPM",
+      "bytes": 2,
+      "formula": "(256*A+B)/4",
+      "unit": "rpm"
+    },
+    "010D": {
+      "name": "Vehicle speed",
+      "bytes": 1,
+      "formula": "A",
+      "unit": "km/h"
+    },
+    "010F": {
+      "name": "Intake air temperature",
+      "bytes": 1,
+      "formula": "A-40",
+      "unit": "°C"
+    },
+    "0110": {
+      "name": "MAF air flow rate",
+      "bytes": 2,
+      "formula": "(256*A+B)/100",
+      "unit": "g/s"
+    },
+    "0111": {
+      "name": "Throttle position",
+      "bytes": 1,
+      "formula": "A*100/255",
+      "unit": "%"
+    },
+    "0114": {
+      "name": "Oxygen sensor 1",
+      "bytes": 2,
+      "formula": "voltage=A/200; trim=B*100/128-100",
+      "unit": "V,%"
+    },
+    "012F": {
+      "name": "Fuel tank level input",
+      "bytes": 1,
+      "formula": "A*100/255",
+      "unit": "%"
+    },
+    "0142": {
+      "name": "Control module voltage",
+      "bytes": 2,
+      "formula": "(256*A+B)/1000",
+      "unit": "V"
+    },
+    "0146": {
+      "name": "Ambient air temperature",
+      "bytes": 1,
+      "formula": "A-40",
+      "unit": "°C"
+    },
+    "015C": {
+      "name": "Engine oil temperature",
+      "bytes": 1,
+      "formula": "A-40",
+      "unit": "°C"
+    }
+  },
+  "dtc_structure": {
+    "P": "Powertrain",
+    "C": "Chassis",
+    "B": "Body",
+    "U": "Network",
+    "second_digit": {
+      "0": "generic SAE/ISO",
+      "1": "manufacturer-specific",
+      "2": "generic or manufacturer-specific by family",
+      "3": "reserved/generic by family"
+    }
+  }
+}

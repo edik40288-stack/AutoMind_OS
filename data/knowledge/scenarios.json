@@ -1,0 +1,132 @@
+{
+  "version": "2026.1",
+  "scenarios": [
+    {
+      "id": "lean_misfire",
+      "name": "Бедная смесь и пропуски зажигания",
+      "vehicle": {
+        "make": "Volkswagen",
+        "model": "Passat",
+        "year": 2017,
+        "engine": "2.0 TSI",
+        "mileage_km": 145000
+      },
+      "complaint": {
+        "text": "Троит на холостом ходу, после прогрева становится лучше"
+      },
+      "dtcs": [
+        {
+          "code": "P0171"
+        },
+        {
+          "code": "P0302"
+        }
+      ],
+      "measurements": [
+        {
+          "key": "battery_v",
+          "value": 13.9,
+          "unit": "V"
+        },
+        {
+          "key": "rpm",
+          "value": 742,
+          "unit": "rpm"
+        },
+        {
+          "key": "stft_pct",
+          "value": 18.7,
+          "unit": "%"
+        },
+        {
+          "key": "ltft_pct",
+          "value": 12.5,
+          "unit": "%"
+        },
+        {
+          "key": "coolant_c",
+          "value": 91,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "id": "low_voltage_network",
+      "name": "Просадка питания и каскад ошибок",
+      "vehicle": {
+        "make": "BMW",
+        "model": "5 Series",
+        "year": 2018,
+        "engine": "B47",
+        "mileage_km": 210000
+      },
+      "complaint": {
+        "text": "Иногда не заводится, появляются разные ошибки"
+      },
+      "dtcs": [
+        {
+          "code": "P0562"
+        },
+        {
+          "code": "U0100"
+        },
+        {
+          "code": "U0121"
+        }
+      ],
+      "measurements": [
+        {
+          "key": "battery_v",
+          "value": 10.7,
+          "unit": "V"
+        },
+        {
+          "key": "cranking_rpm",
+          "value": 145,
+          "unit": "rpm"
+        },
+        {
+          "key": "coolant_c",
+          "value": 16,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "id": "cam_sensor",
+      "name": "Ошибка синхронизации при запуске",
+      "vehicle": {
+        "make": "Mercedes-Benz",
+        "model": "C-Class",
+        "year": 2016,
+        "engine": "OM651",
+        "mileage_km": 260000
+      },
+      "complaint": {
+        "text": "Долго крутит стартером на холодную"
+      },
+      "dtcs": [
+        {
+          "code": "P0340"
+        }
+      ],
+      "measurements": [
+        {
+          "key": "battery_v",
+          "value": 12.1,
+          "unit": "V"
+        },
+        {
+          "key": "cranking_rpm",
+          "value": 165,
+          "unit": "rpm"
+        },
+        {
+          "key": "coolant_c",
+          "value": 8,
+          "unit": "°C"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoDiag AI Pro</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><main class="shell">
+<header><div><div class="eyebrow">PRO DIAGNOSTIC CORE · READ ONLY</div><h1>AutoDiag AI Pro</h1>
+<p>Локальная диагностическая станция: сканер, база, правила, история и AI-анализ.</p></div>
+<div class="status" id="serverStatus">Проверка…</div></header>
+
+<nav class="tabs">
+<button data-tab="diagnostic" class="tab active">Диагностика</button>
+<button data-tab="importer" class="tab">Импорт данных</button>
+<button data-tab="history" class="tab">История</button>
+<button data-tab="core" class="tab">Контур решений</button><button data-tab="settings" class="tab">AI и настройки</button>
+</nav>
+
+<section id="diagnostic" class="panel active">
+<section class="card"><h2>Автомобиль</h2>
+<div class="grid">
+<label>VIN<input id="vin" maxlength="17"></label>
+<label>Марка<select id="make"></select></label>
+<label>Модель<select id="model"></select></label>
+<label>Год<input id="year" type="number" value="2017"></label>
+<label>Двигатель<select id="engine"></select></label>
+<label>Кузов<select id="body"></select></label>
+</div>
+<label class="wide">Жалоба владельца<textarea id="complaint" placeholder="Не заводится, троит на холодную, ошибка появилась после дождя..."></textarea></label>
+</section>
+
+<section class="card"><h2>Источник</h2>
+<div class="mode-row">
+<label class="radio"><input type="radio" name="mode" value="simulator" checked> Симулятор</label>
+<label class="radio"><input type="radio" name="mode" value="elm327"> ELM327</label>
+</div>
+<div class="grid compact"><label>COM-порт<select id="port"></select></label>
+<label>Скорость<select id="baud"><option>38400</option><option>9600</option><option>115200</option></select></label></div>
+<button class="secondary" id="refreshPorts">Обновить порты</button>
+</section>
+<button class="primary" id="scanBtn">Запустить полный анализ</button>
+</section>
+
+<section id="importer" class="panel">
+<section class="card"><h2>Импорт скана стороннего прибора</h2>
+<p>Вставьте JSON с DTC и живыми параметрами. Так можно анализировать выгрузки Launch, Autel, Bosch и других систем.</p>
+<textarea id="importJson" class="codebox">{
+  "vehicle":{"vin":"","make":"BMW","model":"3 Series","year":2018,"engine":"B47","body":"седан"},
+  "complaint":"Плохо заводится на холодную",
+  "adapter":"External scanner",
+  "protocol":"CAN",
+  "dtcs":[{"code":"P0340","description":"Ошибка цепи датчика распредвала","status":"active","system":"engine"}],
+  "live_data":{"rpm":210,"coolant_c":12,"battery_v":10.9,"raw":{}}
+}</textarea>
+<button class="primary" id="importBtn">Импортировать и анализировать</button>
+</section></section>
+
+<section id="history" class="panel"><section class="card"><h2>История диагностик</h2>
+<button class="secondary" id="loadHistory">Обновить</button><div id="historyList"></div></section></section>
+
+<section id="core" class="panel"><section class="card"><div class="eyebrow">AUTOMIND DECISION LOOP</div><h2>Диагностическая сессия</h2><div class="grid"><label>Марка<input id="cmake" value="Volkswagen"></label><label>Модель<input id="cmodel" value="Passat"></label><label>Год<input id="cyear" value="2017"></label><label>Двигатель<input id="cengine" value="2.0 TSI"></label><label>Пробег<input id="cmileage" value="145000"></label></div><label class="wide">Жалоба<textarea id="ccomplaint">Троит на холостом ходу</textarea></label><button class="primary" id="cnew">Создать сессию</button></section><section class="card"><h2>DTC и измерения</h2><textarea id="cpayload" class="codebox">{"adapter":"import","protocol":"CAN","dtcs":[{"code":"P0302"},{"code":"P0171"}],"measurements":[{"key":"battery_v","value":13.9,"unit":"V"},{"key":"stft_pct","value":18.7,"unit":"%"},{"key":"ltft_pct","value":12.5,"unit":"%"}]}</textarea><button class="primary" id="canalyze">Пересчитать гипотезы</button><div id="coutput"></div></section></section><section id="settings" class="panel"><section class="card"><h2>AI</h2>
+<p id="aiState">Проверка конфигурации…</p>
+<p>Ключ хранится только локально в файле <code>.env</code>. Интерфейс его не показывает.</p>
+<pre>OPENAI_API_KEY=ваш_ключ
+OPENAI_MODEL=gpt-5.6-luna
+AI_ENABLED=true</pre>
+<h2>Архитектура данных</h2>
+<ul><li>Каталог автомобилей: <code>data/vehicles.json</code></li>
+<li>История: <code>data/autodiag.db</code></li>
+<li>Детерминированные правила работают даже без API.</li>
+<li>AI добавляет сопоставление симптомов, ошибок и измерений.</li></ul>
+</section></section>
+
+<div class="error" id="error"></div>
+<section id="results" class="hidden">
+<section class="card"><h2>Скан</h2><div id="scanSummary"></div></section>
+<section class="card accent"><div class="diagnosis-head"><div><div class="eyebrow">ЛОКАЛЬНОЕ ЯДРО</div><h2 id="diagnosisSummary"></h2></div><div class="confidence" id="confidence"></div></div><div id="observations"></div></section>
+<section class="card" id="aiCard"><h2>AI-анализ</h2><div id="aiResult"></div></section>
+<section class="card"><h2>Вероятные причины и проверки</h2><div id="causes"></div></section>
+<section class="card warning"><h2>Безопасность</h2><p id="safety"></p></section>
+</section>
+</main><script src="/static/app.js"></script></body></html>

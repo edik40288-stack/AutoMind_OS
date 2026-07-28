@@ -1,0 +1,747 @@
+{
+  "version": "2026.07",
+  "makes": {
+    "Volkswagen": {
+      "models": {
+        "Golf": {
+          "years": [
+            2004,
+            2026
+          ],
+          "bodies": [
+            "хэтчбек",
+            "универсал"
+          ],
+          "engines": [
+            "1.4 TSI",
+            "1.5 TSI",
+            "2.0 TSI",
+            "1.6 TDI",
+            "2.0 TDI"
+          ]
+        },
+        "Passat": {
+          "years": [
+            2005,
+            2026
+          ],
+          "bodies": [
+            "седан",
+            "универсал"
+          ],
+          "engines": [
+            "1.4 TSI",
+            "1.5 TSI",
+            "2.0 TSI",
+            "1.6 TDI",
+            "2.0 TDI"
+          ]
+        },
+        "Tiguan": {
+          "years": [
+            2007,
+            2026
+          ],
+          "bodies": [
+            "кроссовер"
+          ],
+          "engines": [
+            "1.4 TSI",
+            "1.5 TSI",
+            "2.0 TSI",
+            "2.0 TDI"
+          ]
+        },
+        "Touareg": {
+          "years": [
+            2002,
+            2026
+          ],
+          "bodies": [
+            "SUV"
+          ],
+          "engines": [
+            "3.0 TDI",
+            "3.0 TSI",
+            "4.0 TDI",
+            "eHybrid"
+          ]
+        }
+      }
+    },
+    "BMW": {
+      "models": {
+        "3 Series": {
+          "years": [
+            1998,
+            2026
+          ],
+          "bodies": [
+            "седан",
+            "универсал",
+            "купе"
+          ],
+          "engines": [
+            "N46",
+            "N47",
+            "N54",
+            "N55",
+            "B47",
+            "B48",
+            "B58"
+          ]
+        },
+        "5 Series": {
+          "years": [
+            1995,
+            2026
+          ],
+          "bodies": [
+            "седан",
+            "универсал"
+          ],
+          "engines": [
+            "M54",
+            "N47",
+            "N52",
+            "N57",
+            "B47",
+            "B48",
+            "B57",
+            "B58"
+          ]
+        },
+        "X3": {
+          "years": [
+            2003,
+            2026
+          ],
+          "bodies": [
+            "кроссовер"
+          ],
+          "engines": [
+            "N47",
+            "N52",
+            "N57",
+            "B47",
+            "B48",
+            "B57",
+            "B58"
+          ]
+        },
+        "X5": {
+          "years": [
+            1999,
+            2026
+          ],
+          "bodies": [
+            "SUV"
+          ],
+          "engines": [
+            "M57",
+            "N57",
+            "N63",
+            "B57",
+            "B58",
+            "S63"
+          ]
+        }
+      }
+    },
+    "Mercedes-Benz": {
+      "models": {
+        "C-Class": {
+          "years": [
+            2000,
+            2026
+          ],
+          "bodies": [
+            "седан",
+            "универсал",
+            "купе"
+          ],
+          "engines": [
+            "M271",
+            "M274",
+            "M264",
+            "OM651",
+            "OM654"
+          ]
+        },
+        "E-Class": {
+          "years": [
+            1995,
+            2026
+          ],
+          "bodies": [
+            "седан",
+            "универсал"
+          ],
+          "engines": [
+            "M112",
+            "M272",
+            "M274",
+            "M276",
+            "OM646",
+            "OM651",
+            "OM654"
+          ]
+        },
+        "GLC": {
+          "years": [
+            2015,
+            2026
+          ],
+          "bodies": [
+            "кроссовер"
+          ],
+          "engines": [
+            "M274",
+            "M264",
+            "OM651",
+            "OM654"
+          ]
+        },
+        "GLE": {
+          "years": [
+            2015,
+            2026
+          ],
+          "bodies": [
+            "SUV"
+          ],
+          "engines": [
+            "M276",
+            "M256",
+            "OM642",
+            "OM656"
+          ]
+        }
+      }
+    },
+    "Audi": {
+      "models": {
+        "A3": {
+          "years": [
+            2003,
+            2026
+          ],
+          "bodies": [
+            "хэтчбек",
+            "седан"
+          ],
+          "engines": [
+            "1.4 TFSI",
+            "1.5 TFSI",
+            "2.0 TFSI",
+            "1.6 TDI",
+            "2.0 TDI"
+          ]
+        },
+        "A4": {
+          "years": [
+            2000,
+            2026
+          ],
+          "bodies": [
+            "седан",
+            "универсал"
+          ],
+          "engines": [
+            "1.8 TFSI",
+            "2.0 TFSI",
+            "2.0 TDI",
+            "3.0 TDI"
+          ]
+        },
+        "Q5": {
+          "years": [
+            2008,
+            2026
+          ],
+          "bodies": [
+            "кроссовер"
+          ],
+          "engines": [
+            "2.0 TFSI",
+            "2.0 TDI",
+            "3.0 TDI",
+            "TFSI e"
+          ]
+        },
+        "Q7": {
+          "years": [
+            2005,
+            2026
+          ],
+          "bodies": [
+            "SUV"
+          ],
+          "engines": [
+            "3.0 TFSI",
+            "3.0 TDI",
+            "4.2 TDI",
+            "TFSI e"
+          ]
+        }
+      }
+    },
+    "Toyota": {
+      "models": {
+        "Corolla": {
+          "years": [
+            2000,
+            2026
+          ],
+          "bodies": [
+            "седан",
+            "хэтчбек",
+            "универсал"
+          ],
+          "engines": [
+            "1.4",
+            "1.6",
+            "1.8",
+            "2.0 Hybrid"
+          ]
+        },
+        "Camry": {
+          "years": [
+            2000,
+            2026
+          ],
+          "bodies": [
+            "седан"
+          ],
+          "engines": [
+            "2.0",
+            "2.4",
+            "2.5",
+            "3.5",
+            "2.5 Hybrid"
+          ]
+        },
+        "RAV4": {
+          "years": [
+            2000,
+            2026
+          ],
+          "bodies": [
+            "кроссовер"
+          ],
+          "engines": [
+            "2.0",
+            "2.5",
+            "2.2 D-4D",
+            "2.5 Hybrid",
+            "PHEV"
+          ]
+        },
+        "Land Cruiser": {
+          "years": [
+            1998,
+            2026
+          ],
+          "bodies": [
+            "SUV"
+          ],
+          "engines": [
+            "3.0 D-4D",
+            "2.8 D-4D",
+            "4.0",
+            "4.5 D-4D"
+          ]
+        }
+      }
+    },
+    "Skoda": {
+      "models": {
+        "Octavia": {
+          "years": [
+            1998,
+            2026
+          ],
+          "bodies": [
+            "лифтбек",
+            "универсал"
+          ],
+          "engines": [
+            "1.4 TSI",
+            "1.5 TSI",
+            "1.8 TSI",
+            "2.0 TSI",
+            "1.6 TDI",
+            "2.0 TDI"
+          ]
+        },
+        "Superb": {
+          "years": [
+            2001,
+            2026
+          ],
+          "bodies": [
+            "лифтбек",
+            "универсал"
+          ],
+          "engines": [
+            "1.4 TSI",
+            "1.5 TSI",
+            "2.0 TSI",
+            "1.6 TDI",
+            "2.0 TDI"
+          ]
+        },
+        "Kodiaq": {
+          "years": [
+            2016,
+            2026
+          ],
+          "bodies": [
+            "SUV"
+          ],
+          "engines": [
+            "1.5 TSI",
+            "2.0 TSI",
+            "2.0 TDI",
+            "PHEV"
+          ]
+        }
+      }
+    },
+    "Ford": {
+      "models": {
+        "Focus": {
+          "years": [
+            1998,
+            2026
+          ],
+          "bodies": [
+            "хэтчбек",
+            "седан",
+            "универсал"
+          ],
+          "engines": [
+            "1.0 EcoBoost",
+            "1.5 EcoBoost",
+            "2.0",
+            "1.5 TDCi",
+            "2.0 TDCi"
+          ]
+        },
+        "Mondeo": {
+          "years": [
+            2000,
+            2022
+          ],
+          "bodies": [
+            "седан",
+            "лифтбек",
+            "универсал"
+          ],
+          "engines": [
+            "1.5 EcoBoost",
+            "2.0 EcoBoost",
+            "1.6 TDCi",
+            "2.0 TDCi",
+            "Hybrid"
+          ]
+        },
+        "Kuga": {
+          "years": [
+            2008,
+            2026
+          ],
+          "bodies": [
+            "кроссовер"
+          ],
+          "engines": [
+            "1.5 EcoBoost",
+            "2.0 EcoBoost",
+            "1.5 TDCi",
+            "2.0 TDCi",
+            "PHEV"
+          ]
+        }
+      }
+    },
+    "Renault": {
+      "models": {
+        "Megane": {
+          "years": [
+            1999,
+            2026
+          ],
+          "bodies": [
+            "хэтчбек",
+            "седан",
+            "универсал"
+          ],
+          "engines": [
+            "1.2 TCe",
+            "1.3 TCe",
+            "1.5 dCi",
+            "1.6 dCi",
+            "E-Tech"
+          ]
+        },
+        "Duster": {
+          "years": [
+            2010,
+            2026
+          ],
+          "bodies": [
+            "SUV"
+          ],
+          "engines": [
+            "1.3 TCe",
+            "1.6",
+            "2.0",
+            "1.5 dCi"
+          ]
+        },
+        "Trafic": {
+          "years": [
+            2001,
+            2026
+          ],
+          "bodies": [
+            "фургон",
+            "микроавтобус"
+          ],
+          "engines": [
+            "1.6 dCi",
+            "2.0 dCi"
+          ]
+        }
+      }
+    },
+    "Opel": {
+      "models": {
+        "Astra": {
+          "years": [
+            1998,
+            2026
+          ],
+          "bodies": [
+            "хэтчбек",
+            "седан",
+            "универсал"
+          ],
+          "engines": [
+            "1.4 Turbo",
+            "1.6 Turbo",
+            "1.6 CDTI",
+            "2.0 CDTI"
+          ]
+        },
+        "Insignia": {
+          "years": [
+            2008,
+            2022
+          ],
+          "bodies": [
+            "лифтбек",
+            "универсал"
+          ],
+          "engines": [
+            "1.5 Turbo",
+            "2.0 Turbo",
+            "1.6 CDTI",
+            "2.0 CDTI"
+          ]
+        },
+        "Vivaro": {
+          "years": [
+            2001,
+            2026
+          ],
+          "bodies": [
+            "фургон",
+            "микроавтобус"
+          ],
+          "engines": [
+            "1.6 CDTI",
+            "2.0 Diesel"
+          ]
+        }
+      }
+    },
+    "Hyundai": {
+      "models": {
+        "i30": {
+          "years": [
+            2007,
+            2026
+          ],
+          "bodies": [
+            "хэтчбек",
+            "универсал"
+          ],
+          "engines": [
+            "1.0 T-GDI",
+            "1.4 T-GDI",
+            "1.5 T-GDI",
+            "1.6 CRDi"
+          ]
+        },
+        "Tucson": {
+          "years": [
+            2004,
+            2026
+          ],
+          "bodies": [
+            "кроссовер"
+          ],
+          "engines": [
+            "1.6 T-GDI",
+            "2.0",
+            "1.6 CRDi",
+            "2.0 CRDi",
+            "Hybrid"
+          ]
+        },
+        "Santa Fe": {
+          "years": [
+            2000,
+            2026
+          ],
+          "bodies": [
+            "SUV"
+          ],
+          "engines": [
+            "2.4",
+            "2.5 T-GDI",
+            "2.0 CRDi",
+            "2.2 CRDi",
+            "Hybrid"
+          ]
+        }
+      }
+    },
+    "Kia": {
+      "models": {
+        "Ceed": {
+          "years": [
+            2006,
+            2026
+          ],
+          "bodies": [
+            "хэтчбек",
+            "универсал"
+          ],
+          "engines": [
+            "1.0 T-GDI",
+            "1.4 T-GDI",
+            "1.5 T-GDI",
+            "1.6 CRDi"
+          ]
+        },
+        "Sportage": {
+          "years": [
+            2004,
+            2026
+          ],
+          "bodies": [
+            "кроссовер"
+          ],
+          "engines": [
+            "1.6 T-GDI",
+            "2.0",
+            "1.6 CRDi",
+            "2.0 CRDi",
+            "Hybrid"
+          ]
+        },
+        "Sorento": {
+          "years": [
+            2002,
+            2026
+          ],
+          "bodies": [
+            "SUV"
+          ],
+          "engines": [
+            "2.4",
+            "2.5 T-GDI",
+            "2.2 CRDi",
+            "Hybrid",
+            "PHEV"
+          ]
+        }
+      }
+    },
+    "Volvo": {
+      "models": {
+        "S60": {
+          "years": [
+            2000,
+            2026
+          ],
+          "bodies": [
+            "седан"
+          ],
+          "engines": [
+            "T5",
+            "T6",
+            "D4",
+            "D5",
+            "B5",
+            "Recharge"
+          ]
+        },
+        "V60": {
+          "years": [
+            2010,
+            2026
+          ],
+          "bodies": [
+            "универсал"
+          ],
+          "engines": [
+            "T5",
+            "T6",
+            "D4",
+            "B4",
+            "B5",
+            "Recharge"
+          ]
+        },
+        "XC60": {
+          "years": [
+            2008,
+            2026
+          ],
+          "bodies": [
+            "кроссовер"
+          ],
+          "engines": [
+            "T5",
+            "T6",
+            "D4",
+            "D5",
+            "B4",
+            "B5",
+            "Recharge"
+          ]
+        },
+        "XC90": {
+          "years": [
+            2002,
+            2026
+          ],
+          "bodies": [
+            "SUV"
+          ],
+          "engines": [
+            "T5",
+            "T6",
+            "D5",
+            "B5",
+            "B6",
+            "Recharge"
+          ]
+        }
+      }
+    }
+  }
+}

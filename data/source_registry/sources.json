@@ -1,0 +1,71 @@
+{
+  "version": "2026-07-27",
+  "sources": [
+    {
+      "id": "nhtsa_vpic",
+      "name": "NHTSA vPIC",
+      "type": "public_api",
+      "coverage": "VIN decode, manufacturer and basic vehicle data; primarily US-market vehicles, model years 1981+",
+      "requires_key": false,
+      "enabled": true
+    },
+    {
+      "id": "nhtsa_recalls",
+      "name": "NHTSA Recalls",
+      "type": "public_api",
+      "coverage": "US recalls by make/model/year",
+      "requires_key": false,
+      "enabled": true
+    },
+    {
+      "id": "nhtsa_complaints",
+      "name": "NHTSA Complaints",
+      "type": "public_api",
+      "coverage": "US owner complaints by make/model/year",
+      "requires_key": false,
+      "enabled": true
+    },
+    {
+      "id": "nhtsa_manufacturer_communications",
+      "name": "NHTSA Manufacturer Communications",
+      "type": "public_dataset",
+      "coverage": "Public manufacturer bulletins/communications and TSB documents",
+      "requires_key": false,
+      "enabled": true,
+      "mode": "link/search"
+    },
+    {
+      "id": "dvsa_mot",
+      "name": "DVSA MOT History",
+      "type": "authenticated_api",
+      "coverage": "GB/NI vehicle and MOT history",
+      "requires_key": true,
+      "enabled": false
+    },
+    {
+      "id": "dvla_vehicle_enquiry",
+      "name": "DVLA Vehicle Enquiry",
+      "type": "authenticated_api",
+      "coverage": "UK vehicle details by registration",
+      "requires_key": true,
+      "enabled": false
+    },
+    {
+      "id": "eu_safety_gate",
+      "name": "EU Safety Gate",
+      "type": "public_portal",
+      "coverage": "EU dangerous-product alerts, including vehicles",
+      "requires_key": false,
+      "enabled": true,
+      "mode": "search_link"
+    },
+    {
+      "id": "oem_licensed",
+      "name": "OEM Licensed Data",
+      "type": "licensed_import",
+      "coverage": "Wiring, pinouts, TSB, guided diagnostics, ECU topology, service procedures",
+      "requires_key": true,
+      "enabled": false
+    }
+  ]
+}
