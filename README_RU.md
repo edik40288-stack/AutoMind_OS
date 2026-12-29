@@ -1,6 +1,6 @@
-# AutoMind OS Production 2026
+# AutoMind OS — локальный диагностический прототип
 
-Это единая production-сборка для реального тестирования людьми.
+Это локальный диагностический прототип. В репозитории сосуществуют legacy scan flow и session API v3; они пока не сведены в один диагностический контур.
 
 ## Запуск
 
@@ -10,7 +10,7 @@
 4. После установки запустите `RUN_FULL_CHECK.bat`.
 5. Работайте через браузер `http://127.0.0.1:8765`.
 
-## Что включено
+## Что реализовано в репозитории
 
 - локальный backend;
 - диагностические сессии;
@@ -69,3 +69,10 @@ OPENAI_MODEL=gpt-5.6
 - `/api/public-data/vin/{VIN}`
 - `/api/public-data/vehicle-intelligence`
 - `/api/public-data/obd2-reference`
+
+
+## Архитектурная карта и ограничения
+
+Подробная карта фактических потоков, различий legacy/v3, текущего inference и плана миграции: [docs/REPOSITORY_GUIDE_RU.md](docs/REPOSITORY_GUIDE_RU.md).
+
+Числа inference v3 — knowledge-base scoring (log-odds + sigmoid), а не откалиброванные вероятности отказа. Не считать проект production-ready и не использовать его как замену OEM-диагностике или подтверждающим тестам.
