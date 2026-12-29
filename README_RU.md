@@ -1,78 +1,53 @@
-# AutoMind OS — локальный диагностический прототип
+# AutoMind OS — диагностический ассистент для автомобилей
 
-Это локальный диагностический прототип. В репозитории сосуществуют legacy scan flow и session API v3; они пока не сведены в один диагностический контур.
+## Назначение
+AutoMind OS — локальный прототип диагностического ассистента. Он получает данные из симулятора, импорта или OBD-II/ELM327, ранжирует возможные причины неисправности, предлагает подтверждающие шаги и может использовать внешний AI для дополнительного объяснения. Это не замена OEM-диагностике; гипотезы требуют проверки.
 
-## Запуск
+## Стек
+Python, FastAPI, Pydantic, pyserial, SQLite, httpx, HTML/CSS/JavaScript, JSON knowledge base.
 
-1. Распакуйте архив.
-2. Установите Python 3.11 или 3.12.
-3. Запустите `START_AUTODIAG.bat`.
-4. После установки запустите `RUN_FULL_CHECK.bat`.
-5. Работайте через браузер `http://127.0.0.1:8765`.
+## Два диагностических контура
 
-## Что реализовано в репозитории
+**Legacy scan flow:** app/main.py → /api/scan → simulator либо app/elm327.py → ScanResult → app/diagnosis.py → app/database.py. Опционально вызывается app/ai_engine.py. Этот путь обслуживает существующий web UI.
 
-- локальный backend;
-- диагностические сессии;
-- вероятностные гипотезы;
-- подтверждающие тесты;
-- перерасчёт результата;
-- ELM327 только для чтения;
-- импорт сторонних сканов;
-- сценарии проверки;
-- SQLite;
-- аудит действий;
-- резервные копии;
-- HTML-отчёты;
-- AI как независимый второй слой;
-- жёсткая блокировка опасных функций;
-- автоматическая самопроверка;
-- тесты ядра.
+**Session API v3:** app/api/routes_v3.py → app/services/session_service.py → app/core/inference.py → app/repositories/session_repo.py. Сущности находятся в app/domain/entities.py, знания — data/knowledge/core.json. Поток: создать сессию → передать DTC и measurements → сформировать snapshot гипотез → сохранить → записать результат подтверждающего теста.
 
-## Обязательные файлы
+Важное различие: v3 ingest принимает уже подготовленные измерения. Наличие ELM327 драйвера не означает, что каждый запрос v3 автоматически опрашивает физический адаптер.
 
-- `OPERATOR_MANUAL_RU.md`
-- `LIMITATIONS_RU.md`
-- `ARCHITECTURE_RU.md`
+## Inference v3
+Для каждой гипотезы берётся base, переводится в log-odds, затем прибавляются веса совпавших сигналов: DTC, префикс DTC, текст жалобы и числовые пороги. Sigmoid переводит score в диапазон 0–1. Это knowledge-base-driven scoring, не обученная нейросеть и не статистически откалиброванная вероятность отказа. Для последнего нужны подтверждённые данные и калибровка.
 
-## AI
+## База данных
+SQLite. Legacy flow использует свой database module. API v3 сохраняет сессии в таблицу sessions с JSON payload. Для локального прототипа SQLite проста; целевой вариант для конкурентной эксплуатации — PostgreSQL с миграциями.
 
-В `.env`:
+## Структура
+- app/main.py — FastAPI app, startup и legacy endpoints;
+- app/api/ — HTTP routes;
+- app/domain/ — доменные сущности;
+- app/core/inference.py — scoring;
+- app/services/ — create/ingest/verify;
+- app/repositories/ — persistence;
+- app/adapters/ — интеграционные адаптеры;
+- app/elm327.py — serial ELM327 driver;
+- app/diagnosis.py, app/database.py, app/ai_engine.py — legacy контур;
+- app/static/ — web UI;
+- data/knowledge/ — база знаний;
+- tests/ — тесты.
 
-```env
-AI_ENABLED=true
-OPENAI_API_KEY=ваш_ключ
-OPENAI_MODEL=gpt-5.6
-```
+## Локальный запуск
+    python -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
+    uvicorn app.main:app --reload
 
-Локальное ядро работает без AI.
+Сверить .env.example и startup scripts. Swagger обычно доступен на /docs.
 
-## Встроенные внешние данные
+Для физического чтения нужен совместимый OBD-II ELM327 USB/Bluetooth serial адаптер и автомобиль с поддерживаемым протоколом. Начинать следует с симулятора и read-only операций.
 
-Система теперь содержит коннекторы:
+## Архитектурная классификация
+AutoMind — модульный монолит FastAPI: один backend process, внутри API/domain/services/repositories/adapters/inference. Это не микросервисы. Архитектурный долг — сосуществование legacy и v3 контуров.
 
-- NHTSA vPIC — декодирование VIN;
-- NHTSA Recalls — отзывные кампании;
-- NHTSA Complaints — жалобы владельцев и повторяющиеся дефекты;
-- ссылки на публичные NHTSA manufacturer communications/TSB;
-- EU Safety Gate;
-- UK recall checker;
-- подготовленная конфигурация DVSA/DVLA;
-- спецификация импорта лицензированных OEM-пакетов.
+## Ограничения
+Не выполнять ECU coding, flashing, очистку DTC и активные тесты в обычном read-only workflow. AI — вспомогательный слой. Score — гипотеза, не доказанная вероятность. VIN и диагностические данные нельзя отправлять внешнему провайдеру без согласия. Не заявлять production readiness без испытаний.
 
-Данные NHTSA загружаются только по запросу конкретного автомобиля и кэшируются
-в `data/cache/public`. Это соблюдает ограничения публичных API и не превращает
-архив в устаревающую копию гигантской базы.
-
-Новые API:
-- `/api/public-data/sources`
-- `/api/public-data/vin/{VIN}`
-- `/api/public-data/vehicle-intelligence`
-- `/api/public-data/obd2-reference`
-
-
-## Архитектурная карта и ограничения
-
-Подробная карта фактических потоков, различий legacy/v3, текущего inference и плана миграции: [docs/REPOSITORY_GUIDE_RU.md](docs/REPOSITORY_GUIDE_RU.md).
-
-Числа inference v3 — knowledge-base scoring (log-odds + sigmoid), а не откалиброванные вероятности отказа. Не считать проект production-ready и не использовать его как замену OEM-диагностике или подтверждающим тестам.
+Подробнее: docs/REPOSITORY_GUIDE_RU.md и TECHNICAL_GUIDE_RU.md.
