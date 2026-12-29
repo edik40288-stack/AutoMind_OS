@@ -1,11 +1,11 @@
 # AutoMind OS
 
-**AutoMind OS** is an AI-powered automotive diagnostic system designed to assist qualified mechanics in identifying vehicle faults. Built for the 2026 production cycle, it integrates OBD2 scanning, probabilistic fault analysis, and public automotive databases to provide accurate, safe, and data-driven diagnostic hypotheses.
+**AutoMind OS** is an AI-powered automotive diagnostic system designed as a local diagnostic assistant prototype. It combines OBD2 data acquisition, knowledge-base-driven hypothesis scoring, and selected public automotive data sources. Diagnostic outputs are hypotheses requiring technician validation.
 
 ## Features
 
-- **Probabilistic Fault Analysis**: Utilizes a Bayesian inference engine to calculate the probability of various fault hypotheses based on DTCs, live data, and technician complaints.
-- **AI-Powered Diagnostics**: Integrates with OpenAI models to provide a secondary, independent layer of analysis and recommendations.
+- **Probabilistic Fault Analysis**: Uses a knowledge-base scoring engine (log-odds plus sigmoid in API v3) to rank hypotheses from DTCs, measurements, and complaint signals. Scores are not calibrated probabilities.
+- **Optional AI-assisted analysis**: Integrates with OpenAI models to provide a secondary, independent layer of analysis and recommendations.
 - **OBD2 ELM327 Support**: Connects directly to ELM327 adapters for real-time data acquisition (strictly read-only mode for safety).
 - **Public Data Integration**: Seamlessly pulls vehicle intelligence from NHTSA (VIN decoding, recalls, complaints), EU Safety Gate, and UK recall checkers.
 - **Diagnostic Sessions**: Manages the entire diagnostic lifecycle, from vehicle profiling and complaint logging to final report generation.
